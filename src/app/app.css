@@ -427,10 +427,12 @@ main:focus {
   position: absolute;
   left: 0;
   bottom: 0;
-  width: calc(var(--p) * 100%);
+  width: 100%;
   height: 3px;
   background: var(--signal-ink);
-  transition: width var(--dur-base) ease;
+  transform: scaleX(var(--p));
+  transform-origin: left center;
+  transition: transform var(--dur-base) ease;
 }
 @media (max-width: 767px) {
   .signal-band {

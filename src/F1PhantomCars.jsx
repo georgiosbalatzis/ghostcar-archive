@@ -1,9 +1,8 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { camFor, nextCam, normalizeCam, parseCam } from "./scene/cameraModes.js";
 import { applyClockOffsets, buildGapTrace, dominanceSegments, sectorTicks } from "./domain/gap.js";
 import { findLapByNumber } from "./domain/laps.js";
 import { normalizeFigureOptions } from "./domain/figureAnalysis.js";
-import AnalysisFigures from "./features/analysis/AnalysisFigures.jsx";
 import { decodeURL, encodeURL, useIsMobile } from "./helpers.js";
 import Dialog from "./components/ui/Dialog.jsx";
 import Icon, { IconButton } from "./components/ui/Icon.jsx";
@@ -50,6 +49,7 @@ const SUPPORTED_SESSION_NAMES = [
 ];
 const PLAYABLE_PRESETS = getPlayablePresets(UNAVAILABLE_PRESET_YEARS);
 const NO_ANALYSIS = { trace: null, dominance: [], ticks: [], stageModel: null };
+const AnalysisFigures = lazy(() => import("./features/analysis/AnalysisFigures.jsx"));
 
 function createRestoreFlags() {
   return { meeting: false, session: false, drivers: false, lap1: false, lap2: false, lap3: false, lap4: false };
@@ -586,7 +586,9 @@ export default function App({ embed }) {
     surface = model ? (
       <div className="embed">
         {figureOptions.figure ? (
-          <AnalysisFigures model={model} options={figureOptions} onChange={setFigureOptions} embedded />
+          <Suspense fallback={<p role="status">Φόρτωση γραφήματος…</p>}>
+            <AnalysisFigures model={model} options={figureOptions} onChange={setFigureOptions} embedded />
+          </Suspense>
         ) : (
           <>
             {stage}

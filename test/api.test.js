@@ -164,6 +164,7 @@ test("fetchJSON retries after HTTP 429 and returns the later success", async (t)
     assert.deepEqual(delays, [1500]);
     assert.equal(lastTelemetry().status, 200);
     assert.equal(lastTelemetry().retryCount, 1);
+    assert.equal(lastTelemetry().rateLimitCount, 1);
   });
 });
 
@@ -178,6 +179,7 @@ test("fetchJSON rejects with API 429 when retries are exhausted, after a bounded
     assert.deepEqual(delays, [1500, 3000], "no backoff after the final attempt");
     assert.equal(lastTelemetry().status, 429);
     assert.equal(lastTelemetry().retryCount, 2);
+    assert.equal(lastTelemetry().rateLimitCount, 3);
     assert.equal(lastTelemetry().aborted, false);
   });
 });

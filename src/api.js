@@ -69,6 +69,7 @@ export async function fetchJSON(ep, params = {}, options = {}) {
   let url = "";
   let status = null;
   let retryCount = 0;
+  let rateLimitCount = 0;
   let cacheHit = false;
   let aborted = false;
 
@@ -91,6 +92,7 @@ export async function fetchJSON(ep, params = {}, options = {}) {
         const r = await fetch(url, { signal });
         status = r.status;
         if (r.status === 429) {
+          rateLimitCount += 1;
           if (a === retries) throw new Error("API 429");
           await sleep(1500 * (a + 1), signal);
           continue;
@@ -114,6 +116,7 @@ export async function fetchJSON(ep, params = {}, options = {}) {
       url,
       status,
       retryCount,
+      rateLimitCount,
       durationMs: Math.round((nowMs() - startMs) * 10) / 10,
       cacheHit,
       cacheEnabled: Boolean(cache),

@@ -1,7 +1,6 @@
-import { memo, useMemo } from "react";
+import { Suspense, lazy, memo, useMemo } from "react";
 import { TabActions } from "../../app/ComparisonActions.jsx";
 import Tabs from "../../components/ui/Tabs.jsx";
-import SeasonPanel from "../insights/SeasonPanel.jsx";
 import { buildKeyFacts } from "../replay/replayModel.js";
 import LapTimes from "./LapTimes.jsx";
 import RaceBrief from "./RaceBrief.jsx";
@@ -9,7 +8,9 @@ import SectorAnalysis from "./SectorAnalysis.jsx";
 import TelemetryTraces from "./TelemetryTraces.jsx";
 import { PAGE_TABS } from "./pageTabs.js";
 import "./analysis.css";
-import AnalysisFigures from "./AnalysisFigures.jsx";
+
+const AnalysisFigures = lazy(() => import("./AnalysisFigures.jsx"));
+const SeasonPanel = lazy(() => import("../insights/SeasonPanel.jsx"));
 
 function KeyFacts({ facts }) {
   return (
@@ -102,7 +103,9 @@ function Workspace({
       {tab === "sectors" && (
         <>
           <SectorAnalysis model={model} dominance={analysis.dominance} />
-          <AnalysisFigures model={model} options={figureOptions} onChange={onFigureChange} onEmbed={onFigureEmbed} />
+          <Suspense fallback={<p role="status">Φόρτωση γραφημάτων…</p>}>
+            <AnalysisFigures model={model} options={figureOptions} onChange={onFigureChange} onEmbed={onFigureEmbed} />
+          </Suspense>
         </>
       )}
       {tab === "laps" && (
@@ -113,7 +116,11 @@ function Workspace({
           onSelectLap={selection.selectLapSlot}
         />
       )}
-      {tab === "season" && <SeasonPanel year={model.year} drivers={model.drivers} season={season} />}
+      {tab === "season" && (
+        <Suspense fallback={<p role="status">Φόρτωση σύγκρισης σεζόν…</p>}>
+          <SeasonPanel year={model.year} drivers={model.drivers} season={season} />
+        </Suspense>
+      )}
     </Tabs>
   );
 }
