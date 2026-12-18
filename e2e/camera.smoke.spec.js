@@ -109,6 +109,7 @@ test("old and new camera links open the matching mode", async ({ page }) => {
     ["onboard1", "Onboard", "VER"],
   ]) {
     await page.goto(`${comparisonUrl}&cam=${cam}`);
+    await waitForReplay(page);
     await expect(page.locator(".stage canvas").first()).toBeVisible();
     await menu(page);
     await expect(camera(page, family)).toHaveAttribute("aria-checked", "true");

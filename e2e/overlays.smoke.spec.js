@@ -1,10 +1,19 @@
 import { expect, test } from "@playwright/test";
-import { collectPageErrors, comparisonUrl, routeOpenF1, setPreferences, suzukaUrl, timeline } from "./fixtures.js";
+import {
+  collectPageErrors,
+  comparisonUrl,
+  routeOpenF1,
+  setPreferences,
+  suzukaUrl,
+  timeline,
+  waitForReplay,
+} from "./fixtures.js";
 
 async function openScene(page, url, { circuit = "monza", cam } = {}) {
   await setPreferences(page, { trackView: "3d" });
   await routeOpenF1(page, { circuit });
   await page.goto(cam ? `${url}&cam=${cam}` : url);
+  await waitForReplay(page);
   await expect(page.locator(".stage canvas").first()).toBeVisible();
   await page.waitForFunction(() => window.__ghostcar3d?.ready === true);
 }
