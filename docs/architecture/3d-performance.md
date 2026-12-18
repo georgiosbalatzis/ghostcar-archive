@@ -11,7 +11,7 @@ Measured on 29 Sep 2026, branch `rework/3d-view`, Suzuka and Monza e2e fixtures 
 | Draw calls | 55 | 90 |
 | Triangles | 90,736 | 250,000 |
 
-The count does not depend on the pixel ratio. `e2e/robustness.smoke.spec.js` holds it to the budget. Add
+The count does not depend on the pixel ratio. `tests/e2e/robustness.smoke.spec.js` holds it to the budget. Add
 `?debug3d=1` to the address to log both every 5 s in the console (`[3D] 55 draw calls, 90736 triangles`);
 without it nothing logs.
 
@@ -59,5 +59,5 @@ counterpart.
 Every builder that owns something outside the scene graph returns `dispose()` (environment, track, cars, racing
 lines), and the scene graph and renderer follow. The probe context used to ask whether WebGL works was never
 released, so every scene build leaked one context; it is now asked once per page and released.
-`e2e/robustness.smoke.spec.js` toggles 2D and 3D ten times: geometry and texture counts return to their first
+`tests/e2e/robustness.smoke.spec.js` toggles 2D and 3D ten times: geometry and texture counts return to their first
 values (±2), and only one WebGL context is left alive.

@@ -1,7 +1,7 @@
 // Records a real-circuit OpenF1 fixture for the e2e tests and screenshot scripts (live network, run rarely).
 // Usage: node scripts/record-openf1-fixture.mjs
 // Suzuka 2025 Qualifying, VER (1) vs NOR (4), each driver's fastest lap: the "Μαγική pole στη Suzuka" preset.
-// Output: e2e/fixtures/suzuka-2025-q.json, served by routeOpenF1(page, { circuit: "suzuka" }).
+// Output: tests/fixtures/suzuka-2025-q.json, served by routeOpenF1(page, { circuit: "suzuka" }).
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 
@@ -10,7 +10,7 @@ const YEAR = 2025;
 const MEETING_NAME = "Japanese Grand Prix";
 const SESSION_NAME = "Qualifying";
 const DRIVER_NUMBERS = [1, 4];
-const OUT = path.resolve("e2e/fixtures/suzuka-2025-q.json");
+const OUT = path.resolve("tests/fixtures/suzuka-2025-q.json");
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 

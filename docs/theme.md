@@ -41,8 +41,8 @@ Storage failures (blocked storage, `SecurityError`, quota) are swallowed. The pa
 
 ## Tests
 
-- `test/theme-init.test.js` runs the real `public/theme-init.js` against a stub page. It covers canonical and legacy values, precedence, invalid values, `auto` with either OS setting, `?th=`, and blocked storage.
-- `e2e/app.smoke.spec.js` covers, in Chromium: the toggle writes only `f1stories-theme`; a reload never sets another theme on `<html>` (no flash); a legacy `dark` migrates; `auto` follows the emulated OS and is not rewritten until the reader toggles (390 px, keyboard).
+- `tests/unit/theme-init.test.js` runs the real `public/theme-init.js` against a stub page. It covers canonical and legacy values, precedence, invalid values, `auto` with either OS setting, `?th=`, and blocked storage.
+- `tests/e2e/app.smoke.spec.js` covers, in Chromium: the toggle writes only `f1stories-theme`; a reload never sets another theme on `<html>` (no flash); a legacy `dark` migrates; `auto` follows the emulated OS and is not rewritten until the reader toggles (390 px, keyboard).
 
 ## Origins: same contract, not yet shared state
 

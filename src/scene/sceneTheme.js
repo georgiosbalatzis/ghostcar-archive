@@ -1,5 +1,5 @@
 // The scene's colours, each mirroring a token of the stage panel (src/styles/tokens.css) so the canvas reads as
-// the panel it sits in; test/scene-theme.test.js holds them to the tokens. Ground, run-off and road step up from
+// the panel it sits in; tests/unit/scene-theme.test.js holds them to the tokens. Ground, run-off and road step up from
 // the page: --surface, --surface-2, then a road one step past --viz-surface-raised so it stays readable at a distance
 // (road against run-off is at least 1.15:1). Lit by the scene's lights, a surface facing up renders as its colour.
 export const SCENE_THEME = {
