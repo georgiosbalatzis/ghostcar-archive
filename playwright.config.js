@@ -1,7 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
 
 export default defineConfig({
-  testDir: "./e2e",
+  testDir: "./tests/e2e",
   // Software-rendered 3D scenes are heavy: a few workers, and room for the slowest test.
   timeout: 60_000,
   workers: 3,
