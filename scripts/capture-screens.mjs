@@ -1,9 +1,9 @@
 // Screenshots of the app on the deterministic e2e fixtures, for before/after visual comparison.
 // Usage: node scripts/capture-screens.mjs <output dir> [full]
-//   default: builder and loaded replay at 390/768/1440 (+3D at 1440), both themes (docs/rework/baseline)
-//   full:    every width from 320 to 1920, embeds, the other tabs and the edit sheet (docs/rework/final)
+//   default: builder and loaded replay at 390/768/1440 (+3D at 1440), both themes
+//   full:    every width from 320 to 1920, embeds, the other tabs and the edit sheet
 //   3d:      the 3D stage on the recorded Suzuka fixture, both themes, 1440 and 390: every camera mode that exists
-//            at two moments of the lap, and each track colouring in the overview (docs/rework3d/<dir>)
+//            at two moments of the lap, and each track colouring in the overview
 // Every capture is also checked for horizontal overflow and a clipped display title; problems are listed at the end.
 import { mkdir } from "node:fs/promises";
 import path from "node:path";
@@ -51,7 +51,6 @@ async function capture3d() {
           await slider.fill(String(prog));
           await slider.blur();
           await page.evaluate(() => document.fonts.ready);
-          // window.__ghostcar3d.ready (Work3D T1.4) replaces the fixed wait once it exists.
           await page.waitForFunction(() => window.__ghostcar3d?.ready ?? true, null, { timeout: 15_000 });
           await page.waitForTimeout(2500); // camera easing and the car model
           const file = path.join(outDir, `${cam}-${viz}-p${Math.round(prog * 100)}-${width}-${theme}.png`);

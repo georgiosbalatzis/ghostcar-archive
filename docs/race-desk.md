@@ -1,6 +1,6 @@
 # Race Desk in Ghost Car
 
-Ghost Car is one of four Race Desk products. The canonical architecture lives in the main site: [`f1StoriesPage/docs/race-desk-architecture.md`](https://github.com/georgiosbalatzis/f1StoriesPage/blob/main/docs/race-desk-architecture.md). This page only records how Ghost Car applies it.
+Ghost Car is one of four Race Desk products. The canonical architecture lives in the main site: [F1 Stories deployment architecture](https://github.com/georgiosbalatzis/f1StoriesPage/blob/main/docs/architecture/deployment-architecture.md). This page only records how Ghost Car applies it.
 
 | Level | In Ghost Car | Where |
 |---|---|---|
@@ -33,4 +33,4 @@ Styles are `.race-desk-nav` in `src/app/app.css`, using existing tokens only. La
 
 ## Retained "Data Desk" mentions
 
-Historical design records keep the old name: `REWORK_TASKS.md`, `docs/rework/` (architecture and mockups), `docs/redesign-v2/`, `docs/visual-rework/` and `Work3D.md`. Two code comments (`Workspace.jsx`, `analysis.css`) use it for the September 2026 page layout. None of them is user-facing.
+The [archived design records](history.md) use the old name. Two code comments (`Workspace.jsx`, `analysis.css`) use it for the September 2026 page layout.

@@ -1,5 +1,5 @@
 // Has f1-stories.gr changed since Ghost Car copied its nav, palette and logo? Ghost Car is hosted separately and
-// copies these (see REWORK_TASKS.md §1), so this is how drift gets noticed. Needs network.
+// copies these (see docs/race-desk.md), so this is how drift gets noticed. Needs network.
 // Usage: npm run check:site   (exit code 1 when something changed)
 import { createHash } from "node:crypto";
 import { manifest, validateTokens } from "./design-tokens.mjs";

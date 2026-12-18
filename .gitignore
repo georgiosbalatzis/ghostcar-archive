@@ -30,3 +30,8 @@ desktop.ini
 # Local npm logs and model optimizer temporary output
 npm-debug.log*
 /public/f1car.glb.tmp
+
+# Local captures and scratch work
+/brag-output/
+/brag-output-*/
+/scratchpad/
