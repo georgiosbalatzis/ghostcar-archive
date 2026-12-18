@@ -1,7 +1,16 @@
 import { memo, useMemo, useRef } from "react";
 import { distanceAtTimeOnGrid, timeAtDistanceOnGrid } from "../../domain/gap.js";
 import { fractionAtTime } from "../../domain/timing.js";
-import { ds, fmt, telAt } from "../../helpers.js";
+import { formatLapTime } from "../../domain/laps.js";
+import { telemetryAtFraction } from "../../domain/telemetry.js";
+
+function downsample(values, maxPoints) {
+  if (!values || values.length <= maxPoints) return values || [];
+  const step = values.length / maxPoints;
+  const samples = [];
+  for (let i = 0; i < maxPoints; i++) samples.push(values[Math.floor(i * step)]);
+  return samples;
+}
 
 const WIDTH = 300;
 const MAX_POINTS = 400;
@@ -206,11 +215,11 @@ function TelemetryTraces({ drivers, time, duration, trace, timeTicks, onSeek, co
         slot: driver.slot,
         label: driver.label,
         color: driver.color,
-        values: ds(
+        values: downsample(
           (driver.tel || []).map((sample) => map(sample[key])),
           maxPoints
         ),
-        xs: ds(
+        xs: downsample(
           (driver.telTimes || []).map((seconds) => axis.share(driver.slot, seconds)),
           maxPoints
         ),
@@ -234,7 +243,7 @@ function TelemetryTraces({ drivers, time, duration, trace, timeTicks, onSeek, co
     const scale = Math.max(0.05, ...trace.series.flatMap((item) => item.gaps.map(Math.abs)));
     return { series: colored, xs: trace.d, scale };
   }, [byDistance, drivers, trace]);
-  const current = drivers.map((driver) => telAt(driver.tel, fractionAtTime(driver.telTimes, time)));
+  const current = drivers.map((driver) => telemetryAtFraction(driver.tel, fractionAtTime(driver.telTimes, time)));
   const others = gaps ? gaps.series.map((item) => drivers.find((driver) => driver.slot === item.slot)) : [];
   const gapNow = gaps
     ? gaps.series.map((item) => item.gaps[Math.round(Math.max(0, Math.min(1, position)) * (item.gaps.length - 1))])
@@ -306,7 +315,7 @@ function TelemetryTraces({ drivers, time, duration, trace, timeTicks, onSeek, co
           <>
             <span>0:00</span>
             <span>χρόνος</span>
-            <span className="num">{fmt(duration)}</span>
+            <span className="num">{formatLapTime(duration)}</span>
           </>
         )}
       </p>

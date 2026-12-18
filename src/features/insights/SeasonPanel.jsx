@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { fmt } from "../../helpers.js";
+import { formatLapTime } from "../../domain/laps.js";
 import "./insights.css";
 
 // Qualifying head-to-head across a season for drivers A and B: a page tab. The scan starts when the tab opens,
@@ -77,10 +77,10 @@ export default function SeasonPanel({ year, drivers, season }) {
                   <tr key={row.gp}>
                     <th scope="row">{row.gp}</th>
                     <td className={row.d < 0 ? "is-best" : undefined}>
-                      <span className="num">{fmt(row.t1)}</span>
+                      <span className="num">{formatLapTime(row.t1)}</span>
                     </td>
                     <td className={row.d > 0 ? "is-best" : undefined}>
-                      <span className="num">{fmt(row.t2)}</span>
+                      <span className="num">{formatLapTime(row.t2)}</span>
                     </td>
                     <td className="season__bar-cell">
                       <div className="season__bar">

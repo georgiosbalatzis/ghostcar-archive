@@ -1,10 +1,9 @@
 import { fetchDrivers, fetchLaps, fetchMeetings, fetchSessions, fetchStints } from "../api.js";
 import { uniqueDrivers } from "../domain/drivers.js";
 import { bestLap } from "../domain/laps.js";
-import { normalizeText } from "../helpers.js";
 
 function normalizePresetMeetingName(value) {
-  return normalizeText(value).replace(" grand prix", "");
+  return normalizePresetText(value).replace(" grand prix", "");
 }
 
 export function findPresetMeeting(meetings, presetMeetingName) {
@@ -66,4 +65,13 @@ export async function loadPresetSelectorData(preset, { supportedSessionNames = [
     stints1,
     stints2,
   };
+}
+
+export function normalizePresetText(value) {
+  return String(value || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/\s+/g, " ")
+    .trim();
 }

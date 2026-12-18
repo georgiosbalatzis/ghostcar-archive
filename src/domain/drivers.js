@@ -1,4 +1,4 @@
-import { DRIVER_NAME_BY_NUMBER, getTeamColor } from "../constants.js";
+import { DRIVER_NAME_BY_NUMBER, getTeamColor } from "./driverCatalog.js";
 
 export function uniqueDrivers(drivers) {
   const seen = new Set();

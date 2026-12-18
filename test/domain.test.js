@@ -2,7 +2,13 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { calculateTrackArea, getCircuitInfo, getCircuitReplayConfig } from "../src/domain/circuit.js";
 import { formatDriverOption, getDriverFullName, uniqueDrivers } from "../src/domain/drivers.js";
-import { bestLap, getCompoundForLap, getLapTimeRange } from "../src/domain/laps.js";
+import {
+  bestLap,
+  formatLapTime,
+  getCompoundForLap,
+  getLapTimeRange,
+  prepareLapSelectModel,
+} from "../src/domain/laps.js";
 import { buildReplayGeometry, getReplayDataIssue, hasMinimumReplayData } from "../src/domain/replay.js";
 import { buildReplayStreamRequests } from "../src/services/openf1.js";
 
@@ -152,4 +158,33 @@ test("buildReplayStreamRequests keeps only drivers with valid lap ranges", () =>
   assert.equal(requests[0].sessionKey, "session-1");
   assert.equal(requests[0].driverNumber, 4);
   assert.equal(requests[0].range.end, "2025-04-06T06:01:31.000Z");
+});
+
+test("formatLapTime renders lap durations in minutes and milliseconds", () => {
+  assert.equal(formatLapTime(59.9996), "1:00.000");
+  assert.equal(formatLapTime(91.234), "1:31.234");
+  assert.equal(formatLapTime(0), "0:00.000");
+});
+
+test("prepareLapSelectModel filters invalid laps, sorts by duration, and marks fastest", () => {
+  const model = prepareLapSelectModel([
+    { lap_number: 1, lap_duration: 0 },
+    { lap_number: 2, lap_duration: 91.5 },
+    { lap_number: 3, lap_duration: 90.9 },
+    { lap_number: 4, lap_duration: 130.2 },
+    { lap_number: 5, lap_duration: 10 },
+  ]);
+
+  assert.deepEqual(
+    model.options.map((lap) => lap.lap_number),
+    [3, 2, 4]
+  );
+  assert.equal(model.fastestLapNumber, 3);
+});
+
+test("prepareLapSelectModel handles missing lap lists", () => {
+  assert.deepEqual(prepareLapSelectModel(null), {
+    options: [],
+    fastestLapNumber: null,
+  });
 });

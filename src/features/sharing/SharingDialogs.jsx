@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import Dialog from "../../components/ui/Dialog.jsx";
 import { IconButton } from "../../components/ui/Icon.jsx";
-import { encodeURL } from "../../helpers.js";
+import { encodeURL } from "./replayUrl.js";
 import { AGGREGATED } from "../../app/siteNav.js";
 import { buildFigureAnalysis, FIGURE_VIEWS, projectLandmarks } from "../../domain/figureAnalysis.js";
 import baku from "../../domain/bakuLandmarks.json";

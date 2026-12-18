@@ -1,6 +1,6 @@
 import { memo, useState } from "react";
 import { getDistinctDriverColors, getDriverColor } from "../../domain/drivers.js";
-import { fmt } from "../../helpers.js";
+import { formatLapTime } from "../../domain/laps.js";
 
 // Every valid lap of the selected drivers. Picking a lap changes the selection; the replay only
 // changes when the user applies it, so the loaded comparison is never silently replaced.
@@ -45,7 +45,7 @@ function LapTimes({ slots, drivers, loadedLaps, onSelectLap }) {
                       onClick={() => onSelectLap(slot.slot, lap.lap_number)}
                     >
                       <span className="lap-row__no num">Γ{lap.lap_number}</span>
-                      <span className="lap-row__time num">{fmt(lap.lap_duration)}</span>
+                      <span className="lap-row__time num">{formatLapTime(lap.lap_duration)}</span>
                       <span className="lap-row__gap num">
                         {lap.lap_duration === best ? "ταχύτερος" : `+${(lap.lap_duration - best).toFixed(3)}`}
                       </span>

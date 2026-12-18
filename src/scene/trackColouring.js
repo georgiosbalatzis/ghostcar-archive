@@ -1,5 +1,5 @@
 import { fractionAtTime } from "../domain/timing.js";
-import { telAt } from "../helpers.js";
+import { telemetryAtFraction } from "../domain/telemetry.js";
 
 // What the track's centre band shows, as per-point colours. Pure: a centreline (see trackGeometry.js), the data,
 // and colours as [r, g, b] in the renderer's linear space. Each result is a Float32Array of RGBA, two vertices
@@ -59,7 +59,7 @@ export function speedBand(c, tel, telTimes, ramp, alpha = 0.85) {
   if (!range) return null;
   const band = EMPTY_BAND(c);
   for (let i = 0; i < c.count; i++) {
-    const { speed } = telAt(tel, fractionAtTime(telTimes, c.t[i]));
+    const { speed } = telemetryAtFraction(tel, fractionAtTime(telTimes, c.t[i]));
     paint(band, i, sampleRamp(ramp, (speed - range.lo) / (range.hi - range.lo)), alpha);
   }
   return band;
@@ -70,7 +70,7 @@ export function brakeBand(c, tel, telTimes, colour, alpha = 0.7) {
   if (!tel?.length) return null;
   const band = EMPTY_BAND(c);
   for (let i = 0; i < c.count; i++) {
-    if (telAt(tel, fractionAtTime(telTimes, c.t[i])).brake > 0) paint(band, i, colour, alpha);
+    if (telemetryAtFraction(tel, fractionAtTime(telTimes, c.t[i])).brake > 0) paint(band, i, colour, alpha);
   }
   return band;
 }

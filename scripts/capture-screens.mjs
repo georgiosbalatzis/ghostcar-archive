@@ -9,7 +9,7 @@ import { mkdir } from "node:fs/promises";
 import path from "node:path";
 import { chromium } from "@playwright/test";
 import { createServer } from "vite";
-import { CAM_MODES } from "../src/constants.js";
+import { CAM_MODES } from "../src/scene/cameraModes.js";
 import { APP_PATH, comparisonUrl, fourDriverUrl, routeOpenF1, suzukaUrl } from "../e2e/fixtures.js";
 
 const [outDir, mode] = process.argv.slice(2);

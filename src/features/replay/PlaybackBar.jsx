@@ -1,5 +1,5 @@
 import Icon from "../../components/ui/Icon.jsx";
-import { fmt } from "../../helpers.js";
+import { formatLapTime } from "../../domain/laps.js";
 
 function formatSpeed(speed) {
   return `${speed}×`;
@@ -55,8 +55,8 @@ export default function PlaybackBar({
           ))}
       </div>
       <span className="transport__time num">
-        <b>{fmt(progress * duration)}</b>
-        <span> / {fmt(duration)}</span>
+        <b>{formatLapTime(progress * duration)}</b>
+        <span> / {formatLapTime(duration)}</span>
       </span>
       {!compact && (
         <div className="transport__secondary">

@@ -1,6 +1,6 @@
 import { memo } from "react";
 import { channelValue, gainAt, lapLabel } from "../../domain/figureAnalysis.js";
-import { fmt } from "../../helpers.js";
+import { formatLapTime } from "../../domain/laps.js";
 
 const A = "var(--figure-first)",
   B = "var(--text)",
@@ -286,11 +286,11 @@ function ComparisonFigure({ analysis, model, view, range, landmarks, svgRef, ran
           {titles[view]}
         </text>
         <text x="60" y="143" fontSize="20" fill={A}>
-          Α · {lapLabel(first)} · {fmt(first.lapDuration)}
+          Α · {lapLabel(first)} · {formatLapTime(first.lapDuration)}
           {telemetry ? " · διακεκομμένη" : ""}
         </text>
         <text x="620" y="143" fontSize="20">
-          Β · {lapLabel(second)} · {fmt(second.lapDuration)}
+          Β · {lapLabel(second)} · {formatLapTime(second.lapDuration)}
         </text>
         {telemetry && (
           <text x="60" y="180" fontSize="17" fill="var(--text-2)">

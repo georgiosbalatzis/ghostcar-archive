@@ -1,4 +1,4 @@
-import { norm } from "../helpers.js";
+import { normalizeTrackPath } from "./trackPath.js";
 import { getCircuitReplayConfig } from "./circuit.js";
 
 const PRIMARY_REPLAY_SLOTS = [1, 2];
@@ -33,11 +33,11 @@ export function hasMinimumReplayData(streams, minimumPoints = 5) {
 }
 
 export function buildReplayGeometry(meeting, referenceLocation) {
-  const rawTrack = norm(referenceLocation);
+  const rawTrack = normalizeTrackPath(referenceLocation);
   const circuit = getCircuitReplayConfig(meeting, rawTrack);
 
   return {
     circuitFlip: circuit.flip,
-    trackPath: norm(referenceLocation, circuit.flip),
+    trackPath: normalizeTrackPath(referenceLocation, circuit.flip),
   };
 }

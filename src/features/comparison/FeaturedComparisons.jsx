@@ -1,6 +1,8 @@
 import { useMemo, useState } from "react";
-import { DRIVER_NAME_BY_NUMBER, PRESETS, formatSessionLabel } from "../../constants.js";
-import { normalizeText } from "../../helpers.js";
+import { DRIVER_NAME_BY_NUMBER } from "../../domain/driverCatalog.js";
+import { PRESETS } from "./featuredPresets.js";
+import { formatSessionLabel } from "../../domain/sessions.js";
+import { normalizePresetText } from "../../services/presets.js";
 import Icon from "../../components/ui/Icon.jsx";
 import Dialog from "../../components/ui/Dialog.jsx";
 
@@ -29,10 +31,10 @@ function PresetRow({ preset, onLoad }) {
 export function FeaturedDialog({ presets, onLoad, onClose }) {
   const [query, setQuery] = useState("");
   const filtered = useMemo(() => {
-    const term = normalizeText(query);
+    const term = normalizePresetText(query);
     if (!term) return presets;
     return presets.filter((preset) =>
-      normalizeText(
+      normalizePresetText(
         [
           preset.title,
           preset.place,

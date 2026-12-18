@@ -1,6 +1,5 @@
 import { Suspense, lazy, useEffect, useState } from "react";
-import { CAM_LABELS } from "../../constants.js";
-import { camFor, parseCam } from "../../scene/cameraModes.js";
+import { CAM_LABELS, camFor, parseCam } from "../../scene/cameraModes.js";
 import Icon from "../../components/ui/Icon.jsx";
 import Menu from "../../components/ui/Menu.jsx";
 import DriverLegend from "./DriverLegend.jsx";

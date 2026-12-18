@@ -4,7 +4,7 @@ import { applyClockOffsets, buildGapTrace } from "../src/domain/gap.js";
 import { buildReplayGeometry } from "../src/domain/replay.js";
 import { fractionAtTime } from "../src/domain/timing.js";
 import { buildReplayModel } from "../src/features/replay/replayModel.js";
-import { smoothPath } from "../src/helpers.js";
+import { smoothPath } from "../src/domain/trackPath.js";
 import { createDriverPath, poseAt } from "../src/scene/carPose.js";
 import { createWorldFrame } from "../src/scene/world.js";
 import {

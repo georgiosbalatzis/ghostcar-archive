@@ -1,5 +1,5 @@
 import { useCallback, useState } from "react";
-import { fmt } from "../helpers.js";
+import { formatLapTime } from "../domain/laps.js";
 
 const GALLERY_STORAGE_KEY = "f1s-gallery";
 const GALLERY_LIMIT = 20;
@@ -89,8 +89,8 @@ export default function useShareAndGallery({
       session: comparison.sessionLabel,
       year: comparison.year,
       delta: comparison.delta?.toFixed(3),
-      t1: fmt(first?.lapDuration),
-      t2: fmt(second?.lapDuration),
+      t1: formatLapTime(first?.lapDuration),
+      t2: formatLapTime(second?.lapDuration),
       c1: first?.color,
       c2: second?.color,
       url: shareUrl,
@@ -162,7 +162,7 @@ export default function useShareAndGallery({
       ctx.fillStyle = INK;
       ctx.font = plex(600, 26);
       ctx.textAlign = "right";
-      ctx.fillText(driver.gap ? `+${driver.gap.toFixed(3)}` : fmt(driver.lapDuration), 820, y);
+      ctx.fillText(driver.gap ? `+${driver.gap.toFixed(3)}` : formatLapTime(driver.lapDuration), 820, y);
       ctx.textAlign = "left";
       ctx.fillStyle = RULE;
       ctx.fillRect(64, y + 14, 756, 1);

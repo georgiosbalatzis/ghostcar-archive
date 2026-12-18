@@ -6,8 +6,8 @@
   "scripts": {
     "dev": "vite",
     "lint": "eslint .",
-    "format": "prettier --write \"*.{js,json}\" \"e2e/**/*.js\" \"test/**/*.js\" \"src/main.jsx\" \"src/F1PhantomCars.jsx\" \"src/{app,components,features,hooks,styles}/**/*.{js,jsx,css}\" \"src/{domain,services,scene}/**/*.js\"",
-    "format:check": "prettier --check \"*.{js,json}\" \"e2e/**/*.js\" \"test/**/*.js\" \"src/main.jsx\" \"src/F1PhantomCars.jsx\" \"src/{app,components,features,hooks,styles}/**/*.{js,jsx,css}\" \"src/{domain,services,scene}/**/*.js\"",
+    "format": "prettier --write \"*.{js,json}\" \"e2e/**/*.js\" \"test/**/*.js\" \"src/main.jsx\" \"src/App.jsx\" \"src/{app,components,features,hooks,styles}/**/*.{js,jsx,css}\" \"src/{domain,services,scene}/**/*.js\"",
+    "format:check": "prettier --check \"*.{js,json}\" \"e2e/**/*.js\" \"test/**/*.js\" \"src/main.jsx\" \"src/App.jsx\" \"src/{app,components,features,hooks,styles}/**/*.{js,jsx,css}\" \"src/{domain,services,scene}/**/*.js\"",
     "optimize:f1car": "node ./scripts/optimize-f1car.mjs",
     "prebuild": "npm run check:tokens && npm run optimize:f1car",
     "build": "vite build",

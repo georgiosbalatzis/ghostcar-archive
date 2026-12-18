@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { norm } from "../src/helpers.js";
+import { normalizeTrackPath } from "../src/domain/trackPath.js";
 import { createWorldFrame } from "../src/scene/world.js";
 
 const lap = (scale, offsetX = 0) =>
@@ -52,10 +52,10 @@ test("orientation matches the 2D map's projection, flipped or not", () => {
   const path = lap(20000, 100);
   for (const flip of [false, true]) {
     const frame = createWorldFrame(path, { flip });
-    const flat = norm(path, flip);
+    const flat = normalizeTrackPath(path, flip);
     for (const i of [3, 41, 90, 155]) {
       const w = frame.toWorld(path[i]);
-      // norm(): x is screen right, z is screen down; both scaled by the same factor, so the signs must agree.
+      // normalizeTrackPath(): x is screen right, z is screen down; both scaled by the same factor, so the signs must agree.
       assert.equal(Math.sign(w.x), Math.sign(flat[i].x));
       assert.equal(Math.sign(w.z), Math.sign(flat[i].z));
     }
