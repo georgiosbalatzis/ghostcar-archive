@@ -12,6 +12,7 @@ import {
   collectPageErrors,
   comparisonUrl,
   fourDriverUrl,
+  waitForReplay,
   routeOpenF1,
   setPreferences,
   suzukaUrl,
@@ -36,6 +37,7 @@ for (const [fixture, url, circuit] of [
       await routeOpenF1(page, { circuit });
       for (const cam of cams) {
         await page.goto(`${url}&cam=${cam}`);
+        await waitForReplay(page);
         const canvas = page.locator(".stage canvas").first();
         await expect(canvas).toBeVisible();
         await page.waitForFunction(() => window.__ghostcar3d?.ready === true);

@@ -1,8 +1,11 @@
 const API = "https://api.openf1.org/v1";
 const RESPONSE_CACHE_MAX = 120;
+const OPENF1_REQUESTS_PER_WINDOW = 3;
+const OPENF1_REQUEST_WINDOW_MS = 1080;
 export const REQUEST_TELEMETRY_KEY = "__f1OpenF1RequestTelemetry";
 const REQUEST_TELEMETRY_MAX = 120;
 const responseCache = new Map();
+const requestStarts = [];
 
 function createAbortError() {
   const error = new Error("Aborted");
@@ -30,6 +33,21 @@ function sleep(ms, signal) {
 
 function nowMs() {
   return globalThis.performance?.now?.() ?? Date.now();
+}
+
+// Metadata, replay streams and retries share the same OpenF1 allowance within this page.
+async function waitForRequestSlot(signal) {
+  while (true) {
+    if (signal?.aborted) throw createAbortError();
+    const now = nowMs();
+    const waitMs = (requestStarts[0] ?? now) + OPENF1_REQUEST_WINDOW_MS - now;
+    if (requestStarts.length < OPENF1_REQUESTS_PER_WINDOW || waitMs <= 0) {
+      if (requestStarts.length === OPENF1_REQUESTS_PER_WINDOW) requestStarts.shift();
+      requestStarts.push(now);
+      return;
+    }
+    await sleep(Math.ceil(waitMs), signal);
+  }
 }
 
 function isRequestTelemetryEnabled() {
@@ -89,6 +107,8 @@ export async function fetchJSON(ep, params = {}, options = {}) {
       retryCount = a;
       if (signal?.aborted) throw createAbortError();
       try {
+        await waitForRequestSlot(signal);
+        if (signal?.aborted) throw createAbortError();
         const r = await fetch(url, { signal });
         status = r.status;
         if (r.status === 429) {

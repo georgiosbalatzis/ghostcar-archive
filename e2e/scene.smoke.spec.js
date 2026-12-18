@@ -11,12 +11,14 @@ import {
   suzukaUrl,
   timeline,
   trackMap,
+  waitForReplay,
 } from "./fixtures.js";
 
 // The Αγωνιστικό δελτίο's driver table: who is compared, ranked, with lap numbers.
 const brief = (page) => page.getByRole("table", { name: "Οδηγοί σύγκρισης" });
 
 async function expectSceneRendered(page) {
+  await waitForReplay(page);
   const canvas = page.locator(".stage canvas").first();
   await expect(canvas).toBeVisible();
   await expect.poll(() => canvasHasPixels(canvas), { message: "WebGL canvas should render pixels" }).toBe(true);

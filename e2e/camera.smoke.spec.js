@@ -8,6 +8,7 @@ import {
   setPreferences,
   suzukaUrl,
   timeline,
+  waitForReplay,
 } from "./fixtures.js";
 
 async function openScene(page, url, { circuit = "monza", view = "3d" } = {}) {
@@ -15,6 +16,7 @@ async function openScene(page, url, { circuit = "monza", view = "3d" } = {}) {
   await routeOpenF1(page, { circuit });
   await page.goto(url);
   if (view === "3d") {
+    await waitForReplay(page);
     await expect(page.locator(".stage canvas").first()).toBeVisible();
     await page.waitForFunction(() => window.__ghostcar3d?.ready === true);
   }

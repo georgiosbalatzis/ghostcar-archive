@@ -3,6 +3,12 @@ import assert from "node:assert/strict";
 import { fetchJSON, REQUEST_TELEMETRY_KEY } from "../src/api.js";
 import { loadDriverLapsAndStints, loadReplayStreams } from "../src/services/openf1.js";
 
+let requestClock = 0;
+test.beforeEach((t) => {
+  requestClock += 60_000;
+  t.mock.method(globalThis.performance, "now", () => requestClock);
+});
+
 function mockResponse(status, body) {
   return {
     status,
@@ -125,7 +131,10 @@ function recordSleeps(t) {
   const delays = [];
   t.mock.method(globalThis, "setTimeout", (callback, ms) => {
     delays.push(ms);
-    return realSetTimeout(callback, 0);
+    return realSetTimeout(() => {
+      requestClock += ms;
+      callback();
+    }, 0);
   });
   return delays;
 }
@@ -142,6 +151,28 @@ function respondWith(...responses) {
 }
 
 const lastTelemetry = () => globalThis[REQUEST_TELEMETRY_KEY].at(-1);
+
+test("the fourth uncached request waits and a canceled waiter never calls fetch", async (t) => {
+  await withMockedApiEnvironment(async () => {
+    const mock = respondWith([200, []]);
+    const fetchStream = (signal) => fetchJSON("/location", {}, { cache: false, signal });
+    await Promise.all([fetchStream(), fetchStream(), fetchStream()]);
+    assert.equal(mock.calls, 3);
+
+    const delays = recordSleeps(t);
+    const controller = new AbortController();
+    const canceled = fetchStream(controller.signal);
+    const remaining = fetchStream();
+    assert.equal(mock.calls, 3);
+    controller.abort();
+    await assert.rejects(canceled, { name: "AbortError" });
+    await remaining;
+
+    assert.deepEqual(delays, [1080, 1080]);
+    assert.equal(mock.calls, 4);
+    assert.equal(lastTelemetry().durationMs, 1080);
+  });
+});
 
 test("fetchJSON returns an immediate success after one request and no backoff", async (t) => {
   await withMockedApiEnvironment(async () => {

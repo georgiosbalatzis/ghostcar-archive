@@ -174,6 +174,11 @@ export async function setPreferences(page, { trackView = "2d", theme } = {}) {
 export const trackMap = (page) => page.locator("svg.track-map");
 export const timeline = (page) => page.getByRole("slider", { name: "Πρόοδος γύρου" });
 
+// A cold shared link restores several paced OpenF1 batches before rendering the player.
+export function waitForReplay(page) {
+  return timeline(page).waitFor({ timeout: 20_000 });
+}
+
 export async function canvasHasPixels(canvas) {
   return canvas.evaluate((node) => {
     if (!node.width || !node.height) return false;

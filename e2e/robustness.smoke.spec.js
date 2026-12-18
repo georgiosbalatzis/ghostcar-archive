@@ -1,10 +1,19 @@
 import { expect, test } from "@playwright/test";
-import { collectPageErrors, comparisonUrl, fourDriverUrl, routeOpenF1, setPreferences, trackMap } from "./fixtures.js";
+import {
+  collectPageErrors,
+  comparisonUrl,
+  fourDriverUrl,
+  routeOpenF1,
+  setPreferences,
+  trackMap,
+  waitForReplay,
+} from "./fixtures.js";
 
 async function openScene(page, url) {
   await setPreferences(page, { trackView: "3d" });
   await routeOpenF1(page);
   await page.goto(url);
+  await waitForReplay(page);
   await expect(page.locator(".stage canvas").first()).toBeVisible();
   await page.waitForFunction(() => window.__ghostcar3d?.ready === true);
 }
