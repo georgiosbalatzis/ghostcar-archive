@@ -1,5 +1,5 @@
 import { memo, useMemo } from "react";
-import { fmt } from "../../helpers.js";
+import { formatLapTime } from "../../domain/laps.js";
 import LiveTelemetry from "./LiveTelemetry.jsx";
 
 function titleCase(value) {
@@ -58,7 +58,7 @@ function RaceBrief({ drivers, time }) {
         Αγωνιστικό δελτίο
       </h2>
       <p className="brief__lede">
-        Ζωντανές τιμές στο <span className="num">{fmt(time)}</span>
+        Ζωντανές τιμές στο <span className="num">{formatLapTime(time)}</span>
       </p>
       <table className="brief__drivers" aria-label="Οδηγοί σύγκρισης">
         <tbody>
@@ -72,8 +72,8 @@ function RaceBrief({ drivers, time }) {
                 </span>
               </th>
               <td className="brief__time num">
-                {index === 0 ? fmt(driver.lapDuration) : `+${(driver.gap || 0).toFixed(3)}`}
-                <small>{index === 0 ? "ταχύτερος" : fmt(driver.lapDuration)}</small>
+                {index === 0 ? formatLapTime(driver.lapDuration) : `+${(driver.gap || 0).toFixed(3)}`}
+                <small>{index === 0 ? "ταχύτερος" : formatLapTime(driver.lapDuration)}</small>
               </td>
             </tr>
           ))}

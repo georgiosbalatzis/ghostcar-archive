@@ -1,10 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { CAM_LABELS } from "../../constants.js";
+import { CAM_LABELS, parseCam } from "../../scene/cameraModes.js";
 import { sectorTrackFractions } from "../../domain/gap.js";
 import { SCENE_THEME } from "../../scene/sceneTheme.js";
 import { speedRange } from "../../scene/trackColouring.js";
 import useScene from "../../hooks/useScene.js";
-import { parseCam } from "../../scene/cameraModes.js";
 import SceneHud from "./SceneHud.jsx";
 import TrackMap from "./TrackMap.jsx";
 

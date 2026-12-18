@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { smoothPath } from "../src/helpers.js";
+import { smoothPath } from "../src/domain/trackPath.js";
 import { buildRacingLines } from "../src/scene/buildLines.js";
 import { createDriverPath } from "../src/scene/carPose.js";
 import { buildCentreline } from "../src/scene/trackGeometry.js";

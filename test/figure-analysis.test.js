@@ -13,7 +13,7 @@ import {
   boundaryAtDistance,
 } from "../src/domain/figureAnalysis.js";
 import { buildTimeIndex } from "../src/domain/timing.js";
-import { decodeURL, encodeURL } from "../src/helpers.js";
+import { decodeURL, encodeURL } from "../src/features/sharing/replayUrl.js";
 
 const raw = async (name) =>
   JSON.parse(await readFile(new URL(`../docs/analysis/russell-baku-2026/raw/${name}.json`, import.meta.url)));

@@ -1,5 +1,5 @@
 import { memo } from "react";
-import { fmt } from "../helpers.js";
+import { formatLapTime } from "../domain/laps.js";
 import Icon from "../components/ui/Icon.jsx";
 import { RACE_DESK_LINKS } from "./siteNav.js";
 
@@ -44,7 +44,7 @@ function DeskHero({ model, onEdit, tools }) {
                       {driver.name}
                       <span className="hero__lap"> · Γύρος {driver.lapNumber}</span>
                     </span>
-                    <b className="num">{driver.lapDuration ? fmt(driver.lapDuration) : "—"}</b>
+                    <b className="num">{driver.lapDuration ? formatLapTime(driver.lapDuration) : "—"}</b>
                   </li>
                 ))}
               </ul>

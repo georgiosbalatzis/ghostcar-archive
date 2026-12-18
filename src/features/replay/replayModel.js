@@ -1,8 +1,7 @@
-import { formatSessionLabel } from "../../constants.js";
+import { formatSessionLabel } from "../../domain/sessions.js";
+import { getCompoundForLap, formatLapTime } from "../../domain/laps.js";
 import { getDistinctDriverColors, getDriverColor, getDriverFullName } from "../../domain/drivers.js";
-import { getCompoundForLap } from "../../domain/laps.js";
 import { buildTimeIndex } from "../../domain/timing.js";
-import { fmt } from "../../helpers.js";
 
 const FALLBACK_COLORS = ["#4488ff", "#ff4488", "#44cc44", "#ffaa00"];
 
@@ -65,7 +64,11 @@ export function buildKeyFacts(model) {
   const [fastest, second] = ranked;
   if (!fastest) return [];
   const facts = [
-    { label: "Ταχύτερος", value: fastest.name, note: `${fmt(fastest.lapDuration)} · Γύρος ${fastest.lapNumber}` },
+    {
+      label: "Ταχύτερος",
+      value: fastest.name,
+      note: `${formatLapTime(fastest.lapDuration)} · Γύρος ${fastest.lapNumber}`,
+    },
   ];
   if (second) {
     const gap = second.lapDuration - fastest.lapDuration;

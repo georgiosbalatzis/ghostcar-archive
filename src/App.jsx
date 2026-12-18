@@ -1,9 +1,11 @@
 import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { camFor, nextCam, normalizeCam, parseCam } from "./scene/cameraModes.js";
-import { applyClockOffsets, buildGapTrace, dominanceSegments, sectorTicks } from "./domain/gap.js";
 import { findLapByNumber } from "./domain/laps.js";
+import { SUPPORTED_SESSION_NAMES } from "./domain/sessions.js";
+import { decodeURL, encodeURL } from "./features/sharing/replayUrl.js";
+import { useIsMobile } from "./hooks/useIsMobile.js";
+import { applyClockOffsets, buildGapTrace, dominanceSegments, sectorTicks } from "./domain/gap.js";
 import { normalizeFigureOptions } from "./domain/figureAnalysis.js";
-import { decodeURL, encodeURL, useIsMobile } from "./helpers.js";
 import Dialog from "./components/ui/Dialog.jsx";
 import Icon, { IconButton } from "./components/ui/Icon.jsx";
 import { BuilderUtilities, TabActions } from "./app/ComparisonActions.jsx";
@@ -37,16 +39,6 @@ const AVAILABLE_YEARS = [2026, 2025, 2024, 2023];
 const UNAVAILABLE_PRESET_YEARS = [2026];
 const DEFAULT_YEAR = 2025;
 const VIZ_MODES = ["normal", "heatmap", "brake"];
-const SUPPORTED_SESSION_NAMES = [
-  "Qualifying",
-  "Race",
-  "Sprint",
-  "Sprint Qualifying",
-  "Sprint Shootout",
-  "Practice 1",
-  "Practice 2",
-  "Practice 3",
-];
 const PLAYABLE_PRESETS = getPlayablePresets(UNAVAILABLE_PRESET_YEARS);
 const NO_ANALYSIS = { trace: null, dominance: [], ticks: [], stageModel: null };
 const AnalysisFigures = lazy(() => import("./features/analysis/AnalysisFigures.jsx"));

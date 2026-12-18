@@ -31,3 +31,12 @@ export function nextCam(cam, focus) {
   const next = CAM_FAMILIES[(CAM_FAMILIES.indexOf(family) + 1) % CAM_FAMILIES.length];
   return camFor(next, slot ?? focus ?? 1);
 }
+
+// The camera families (a driver is chosen separately for Ακολούθηση, Onboard and Τηλεοπτική).
+export const CAM_LABELS = {
+  orbit: "Επισκόπηση",
+  top: "Κάτοψη",
+  follow: "Ακολούθηση",
+  onboard: "Onboard",
+  tv: "Τηλεοπτική",
+};

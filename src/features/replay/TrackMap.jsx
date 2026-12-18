@@ -1,6 +1,6 @@
 import { memo, useMemo } from "react";
 import { fractionAtTime } from "../../domain/timing.js";
-import { norm } from "../../helpers.js";
+import { normalizeTrackPath } from "../../domain/trackPath.js";
 import { rankByY } from "../../scene/stacking.js";
 
 const VIEW_WIDTH = 1000;
@@ -49,7 +49,9 @@ function TrackMap({ trackPath, drivers, time, flip, dominance = [], showCars = t
       track,
       trackD: toPath(track, true),
       startD: `M${a.x - nx},${a.y - ny}L${a.x + nx},${a.y + ny}`,
-      paths: drivers.map((driver) => (driver.path?.length >= 2 ? norm(driver.path, flip) : trackPath).map(project)),
+      paths: drivers.map((driver) =>
+        (driver.path?.length >= 2 ? normalizeTrackPath(driver.path, flip) : trackPath).map(project)
+      ),
     };
   }, [trackPath, drivers, flip]);
 

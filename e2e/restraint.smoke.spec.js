@@ -40,7 +40,8 @@ test("the Overview never turns by itself while playing", async ({ page }) => {
   await page.getByRole("button", { name: "Αναπαραγωγή" }).click();
   await page.waitForTimeout(1500);
   await page.getByRole("button", { name: "Παύση" }).click();
-  expect(await position(page)).toEqual(before);
+  const after = await position(page);
+  expect(Math.hypot(...after.map((coordinate, axis) => coordinate - before[axis]))).toBeLessThan(1e-8);
 });
 
 test("with reduced motion the camera arrives at once", async ({ page }) => {

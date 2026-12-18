@@ -1,7 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { decodeURL, encodeURL, fmt, normalizeText } from "../src/helpers.js";
-import { prepareLapSelectModel } from "../src/domain/laps.js";
+import { decodeURL, encodeURL } from "../src/features/sharing/replayUrl.js";
 
 test("encodeURL and decodeURL preserve the extended comparison state", () => {
   const url = encodeURL(
@@ -113,37 +112,4 @@ test("decodeURL remains backward compatible with older shared links", () => {
   assert.equal(decoded.d2, "1");
   assert.equal(decoded.l1, "3");
   assert.equal(decoded.l2, "4");
-});
-
-test("normalizeText strips accents and collapses spacing", () => {
-  assert.equal(normalizeText("  São   Paulo Grand   Prix "), "sao paulo grand prix");
-});
-
-test("fmt renders lap durations in minutes and milliseconds", () => {
-  assert.equal(fmt(59.9996), "1:00.000");
-  assert.equal(fmt(91.234), "1:31.234");
-  assert.equal(fmt(0), "0:00.000");
-});
-
-test("prepareLapSelectModel filters invalid laps, sorts by duration, and marks fastest", () => {
-  const model = prepareLapSelectModel([
-    { lap_number: 1, lap_duration: 0 },
-    { lap_number: 2, lap_duration: 91.5 },
-    { lap_number: 3, lap_duration: 90.9 },
-    { lap_number: 4, lap_duration: 130.2 },
-    { lap_number: 5, lap_duration: 10 },
-  ]);
-
-  assert.deepEqual(
-    model.options.map((lap) => lap.lap_number),
-    [3, 2, 4]
-  );
-  assert.equal(model.fastestLapNumber, 3);
-});
-
-test("prepareLapSelectModel handles missing lap lists", () => {
-  assert.deepEqual(prepareLapSelectModel(null), {
-    options: [],
-    fastestLapNumber: null,
-  });
 });

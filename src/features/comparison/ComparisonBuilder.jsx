@@ -1,8 +1,8 @@
 import { memo } from "react";
-import { formatSessionLabel } from "../../constants.js";
+import { formatSessionLabel } from "../../domain/sessions.js";
+import { formatLapTime } from "../../domain/laps.js";
 import { formatOpenF1YearOptionLabel, getOpenF1AvailabilityMessages } from "../../domain/availability.js";
 import { formatDriverOption, getDriverColor, getDriverFullName } from "../../domain/drivers.js";
-import { fmt } from "../../helpers.js";
 import Icon, { IconButton } from "../../components/ui/Icon.jsx";
 import { formatMeetingShort } from "../replay/replayModel.js";
 import "./comparison.css";
@@ -60,7 +60,7 @@ function DriverLapRow({ idPrefix, slot, drivers, busy, removable, onSelectDriver
           <option value="">{slot.lapLoading ? "Φόρτωση…" : noLaps ? "Χωρίς γύρους" : "Γύρος"}</option>
           {options.map((lap) => (
             <option key={lap.lap_number} value={lap.lap_number}>
-              {`Γ${lap.lap_number} · ${fmt(lap.lap_duration)}${lap.lap_number === fastestLapNumber ? " · ταχύτερος" : ""}`}
+              {`Γ${lap.lap_number} · ${formatLapTime(lap.lap_duration)}${lap.lap_number === fastestLapNumber ? " · ταχύτερος" : ""}`}
             </option>
           ))}
         </select>

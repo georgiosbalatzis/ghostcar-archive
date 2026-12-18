@@ -50,7 +50,7 @@
     }
   },
   "files": {
-    "src/constants.js": [
+    "src/domain/driverCatalog.js": [
       "#3671C6",
       "#3671C6",
       "#FF8000",

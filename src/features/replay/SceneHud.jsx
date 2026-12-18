@@ -1,6 +1,7 @@
 import { distanceAtTimeOnGrid, timeAtDistanceOnGrid } from "../../domain/gap.js";
 import { fractionAtTime } from "../../domain/timing.js";
-import { fmt, telAt } from "../../helpers.js";
+import { formatLapTime } from "../../domain/laps.js";
+import { telemetryAtFraction } from "../../domain/telemetry.js";
 
 const SEGMENTS = 10;
 
@@ -36,7 +37,7 @@ function gapAt(trace, drivers, driver, time) {
 
 // Broadcast-style readout for the driver the camera is on: values as in the Αγωνιστικό δελτίο at the same time.
 export default function SceneHud({ driver, drivers, trace, time }) {
-  const now = telAt(driver.tel, fractionAtTime(driver.telTimes, time));
+  const now = telemetryAtFraction(driver.tel, fractionAtTime(driver.telTimes, time));
   const gap = gapAt(trace, drivers, driver, time);
   return (
     <div className="scene-hud" style={{ "--c": driver.color }} role="group" aria-label={`Τηλεμετρία ${driver.label}`}>
@@ -44,7 +45,7 @@ export default function SceneHud({ driver, drivers, trace, time }) {
         <strong className="scene-hud__who">{driver.label}</strong>
         <span className="scene-hud__name">{driver.name}</span>
         <span className="num scene-hud__time">
-          {fmt(driver.lapDuration ? Math.min(time, driver.lapDuration) : time)}
+          {formatLapTime(driver.lapDuration ? Math.min(time, driver.lapDuration) : time)}
         </span>
       </div>
       <div className="scene-hud__row scene-hud__numbers">

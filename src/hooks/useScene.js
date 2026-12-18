@@ -1,5 +1,6 @@
 import { useEffect, useRef, useMemo } from "react";
-import { getSmoothPathPointCount, smoothPath } from "../helpers.js";
+import { getSmoothPathPointCount, smoothPath } from "../domain/trackPath.js";
+import { parseCam } from "../scene/cameraModes.js";
 import { createAdaptiveQualityController } from "../scene/adaptiveQuality.js";
 import { buildCars, createCarState } from "../scene/buildCars.js";
 import { createDriverPath } from "../scene/carPose.js";
@@ -13,7 +14,6 @@ import {
   getSceneSupportError,
 } from "../scene/createRenderer.js";
 import { createCameraRig } from "../scene/cameraRig.js";
-import { parseCam } from "../scene/cameraModes.js";
 import { createLabels } from "../scene/labels.js";
 import { startSceneRenderLoop } from "../scene/renderLoop.js";
 import { createWorldFrame } from "../scene/world.js";

@@ -1,5 +1,5 @@
 import { memo } from "react";
-import { fmt } from "../../helpers.js";
+import { formatLapTime } from "../../domain/laps.js";
 
 // Who is compared and the result. The large number is the final lap-time difference between
 // drivers A and B; it is not a live, position-derived gap.
@@ -38,7 +38,7 @@ function DriverLegend({ drivers, delta }) {
                 {driver.label}
               </th>
               <td className="legend__lap">Γ{driver.lapNumber}</td>
-              <td className="num">{fmt(driver.lapDuration)}</td>
+              <td className="num">{formatLapTime(driver.lapDuration)}</td>
               {!showDelta && <td className="num legend__gap">{driver.gap ? `+${driver.gap.toFixed(3)}` : ""}</td>}
             </tr>
           ))}

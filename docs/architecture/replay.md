@@ -17,13 +17,13 @@ Developer reference for the Ghost Car replay, analysis panels, and F1 Stories sh
 | Workspace | a replay is loaded | masthead · hero (event, drivers, Αλλαγή σύγκρισης) · band · page tabs · panel · colophon |
 | Embed | `?embed=1` | stage (always 2D) · driver legend · transport · link to the full page |
 
-View state in `F1PhantomCars.jsx` is `dialog` (one open at a time) and `pageTab`: `replay | sectors | laps | season`, encoded as URL `tab`. `normalizePageTab` maps legacy values (`live`, `telemetry`, `3d` → `replay`; `stats` → `sectors`; `h2h` → `season`). Loading status lives in the signal band (the only load indicator).
+View state in `App.jsx` is `dialog` (one open at a time) and `pageTab`: `replay | sectors | laps | season`, encoded as URL `tab`. `normalizePageTab` maps legacy values (`live`, `telemetry`, `3d` → `replay`; `stats` → `sectors`; `h2h` → `season`). Loading status lives in the signal band (the only load indicator).
 
 ## Components
 
 ```
 src/
-  F1PhantomCars.jsx          orchestration: hooks, URL restore, load lifecycle, surfaces, analysis memo
+  App.jsx          orchestration: hooks, URL restore, load lifecycle, surfaces, analysis memo
   app/                       SiteMasthead (nav, countdown, theme), DeskHero, SignalBand + Colophon,
                              ComparisonActions (tab-row actions, builder utilities), shortcuts, showreel, meta
   components/ui/             Dialog, Menu, Tabs (with `aside`), Icon
@@ -36,7 +36,9 @@ src/
     insights/                SeasonPanel
     sharing/                 Link, Embed, Saved and Shortcuts dialogs
   domain/                    timing.js, gap.js, laps, drivers, replay, circuit, availability
-  hooks/, services/, scene/, api.js, helpers.js, constants.js
+  domain/                    replay math, telemetry, drivers and session metadata
+  hooks/, services/, scene/  view state, preset and replay loading, 3D rendering
+  api.js                     OpenF1 transport, pacing, caching and retries
 ```
 
 ## Timing and gap
